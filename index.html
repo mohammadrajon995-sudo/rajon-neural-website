@@ -87,15 +87,15 @@ button{font:inherit}
 .filter{border:1px solid #d9c6ba;background:#fff9f5;color:#6c5555;padding:9px 15px;border-radius:99px;font-size:10px;font-weight:800;cursor:pointer;transition:.2s}
 .filter.active,.filter:hover{background:var(--burgundy);color:#fff;border-color:var(--burgundy)}
 .project-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:19px;perspective:1200px}
-.project-card{background:var(--paper);border:1px solid #eaded5;border-radius:23px;overflow:hidden;transform-style:preserve-3d;transition:transform .18s ease,box-shadow .3s,border .3s;box-shadow:0 8px 25px #542b3608}
-.project-card:hover{box-shadow:0 25px 55px #542b3620;border-color:#c9a99b}
+.project-card{display:block;color:inherit;text-decoration:none;background:var(--paper);border:1px solid #eaded5;border-radius:23px;overflow:hidden;transform-style:preserve-3d;transition:transform .18s ease,box-shadow .3s,border .3s;box-shadow:0 8px 25px #542b3608}
+.project-card:focus-visible{outline:3px solid var(--rose);outline-offset:4px}.project-card:hover{box-shadow:0 25px 55px #542b3620;border-color:#c9a99b}
 .project-art{height:185px;position:relative;overflow:hidden;display:grid;place-items:center;background:radial-gradient(circle at 50% 48%,#e5cfc1,#f7eee8 65%)}
 .project-art:before,.project-art:after{content:"";position:absolute;border:1px solid #9d6d6d44;border-radius:50%;width:210px;height:210px;transform:rotateX(65deg);animation:artOrbit 16s linear infinite}
 .project-art:after{width:150px;height:150px;animation-direction:reverse;animation-duration:11s}
 .art-glyph{font:800 62px Manrope;color:var(--burgundy);text-shadow:0 12px 22px #542b3620;position:relative;z-index:2;transform:translateZ(32px)}
 .art-chip{position:absolute;z-index:3;padding:6px 10px;border-radius:99px;background:#fffdfbdc;border:1px solid #fff;font-size:8px;font-weight:800;color:var(--burgundy);box-shadow:0 8px 20px #542b3615}
 .art-chip.a{top:20px;left:18px}.art-chip.b{right:16px;bottom:20px}
-.project-content{padding:22px}
+.project-content{padding:22px}.project-card[hidden]{display:none}
 .project-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:9px;color:var(--burgundy);font-weight:800;letter-spacing:.12em;text-transform:uppercase}
 .status{border-radius:99px;padding:5px 8px;background:#f1e7df;color:#79513f;letter-spacing:0}
 .status.building{background:#f2e8e9;color:#7b4353}
@@ -230,30 +230,30 @@ button{font:inherit}
 <button class="filter active" data-filter="all">All projects</button><button class="filter" data-filter="voice">Voice & Booking</button><button class="filter" data-filter="agent">AI Agents</button><button class="filter" data-filter="rag">RAG & Knowledge</button><button class="filter" data-filter="product">Product Lab</button>
 </div>
 <div class="project-grid" id="projectGrid">
-<article class="project-card reveal" data-category="voice" data-tilt>
+<a href="projects/brightcare-voice-receptionist/" aria-label="View BrightCare AI Voice Receptionist full case study" class="project-card reveal" data-category="voice" data-tilt>
 <div class="project-art has-shot"><img class="project-shot" src="assets/brightcare-successful-execution.png" alt="BrightCare AI Voice Receptionist successful n8n workflow execution" loading="lazy"><img class="project-shot secondary" src="assets/brightcare-workflow-overview.png" alt="BrightCare appointment workflow overview" loading="lazy"><span class="art-chip a">HEALTHCARE · DEMO</span><span class="art-chip b">n8n · PostgreSQL</span></div>
 <div class="project-content"><div class="project-meta"><span>Voice & Appointment</span><span class="status">Portfolio build</span></div><h3>BrightCare AI Voice Receptionist</h3><p>Appointment-request automation with input validation, clinic-hour and slot checks, duplicate protection, PostgreSQL records and email notifications.</p><div class="tags"><span class="tag">n8n</span><span class="tag">PostgreSQL</span><span class="tag">Gmail</span><span class="tag">Validation</span></div><div class="project-foot"><span>Appointment workflow</span><span>Explore build ↗</span></div></div>
-</article>
-<article class="project-card reveal delay1" data-category="voice" data-tilt>
+</a>
+<a href="projects/healthcare-plus-appointment-engine/" aria-label="View HealthCare Plus Appointment Engine full case study" class="project-card reveal delay1" data-category="voice" data-tilt>
 <div class="project-art has-shot"><img class="project-shot" src="assets/healthcare-plus-appointment-automation.png" alt="HealthCare Plus appointment automation workflow" loading="lazy"><span class="art-chip a">HEALTHCARE · DEMO</span><span class="art-chip b">Scheduling logic</span></div>
 <div class="project-content"><div class="project-meta"><span>Appointment Automation</span><span class="status">Portfolio build</span></div><h3>HealthCare Plus Appointment Engine</h3><p>Structured appointment intake with field validation, AI-based request classification, duplicate-request protection and error tracking.</p><div class="tags"><span class="tag">n8n</span><span class="tag">Groq AI</span><span class="tag">Webhooks</span><span class="tag">Idempotency</span></div><div class="project-foot"><span>Healthcare operations</span><span>Explore build ↗</span></div></div>
-</article>
-<article class="project-card reveal delay2" data-category="agent" data-tilt>
+</a>
+<a href="projects/customer-support-ai-agent/" aria-label="View Customer Support AI Agent full case study" class="project-card reveal delay2" data-category="agent" data-tilt>
 <div class="project-art has-shot"><img class="project-shot" src="assets/customer-support-ai-agent.png" alt="Customer Support AI Agent workflow and connected tools" loading="lazy"><span class="art-chip a">CUSTOMER EXPERIENCE · DEMO</span><span class="art-chip b">AI · Sheets</span></div>
 <div class="project-content"><div class="project-meta"><span>Customer Support</span><span class="status">Portfolio build</span></div><h3>Customer Support AI Agent</h3><p>Support assistant with order lookup rules, refund-window guidance, duplicate-ticket checks and privacy-aware handling of customer information.</p><div class="tags"><span class="tag">n8n AI Agent</span><span class="tag">Google Sheets</span><span class="tag">Gmail</span><span class="tag">Guardrails</span></div><div class="project-foot"><span>Support automation</span><span>Explore build ↗</span></div></div>
-</article>
-<article class="project-card reveal" data-category="agent" data-tilt>
+</a>
+<a href="projects/order-management-ai-agent/" aria-label="View Order Management AI Agent full case study" class="project-card reveal" data-category="agent" data-tilt>
 <div class="project-art has-shot"><img class="project-shot" src="assets/order-management-ai-agent.png" alt="Order Management AI Agent workflow concept" loading="lazy"><span class="art-chip a">E-COMMERCE · DEMO</span><span class="art-chip b">Orders · Data</span></div>
 <div class="project-content"><div class="project-meta"><span>Order Operations</span><span class="status">Portfolio project</span></div><h3>Order Management AI Agent</h3><p>Portfolio concept for assisting order-related workflows, organising customer requests and connecting operational steps across business tools.</p><div class="tags"><span class="tag">AI Agent</span><span class="tag">n8n</span><span class="tag">API</span><span class="tag">Automation</span></div><div class="project-foot"><span>Commerce workflow</span><span>Explore build ↗</span></div></div>
-</article>
-<article class="project-card reveal delay1" data-category="rag" data-tilt>
+</a>
+<a href="projects/technova-rag-chatbot/" aria-label="View TechNova Knowledge-Base RAG Chatbot full case study" class="project-card reveal delay1" data-category="rag" data-tilt>
 <div class="project-art has-shot"><img class="project-shot" src="assets/technova-rag-chatbot.png" alt="TechNova RAG chatbot workflow with knowledge retrieval" loading="lazy"><img class="project-shot secondary" src="assets/technova-knowledge-ingestion.png" alt="TechNova knowledge ingestion and Supabase vector store workflow" loading="lazy"><span class="art-chip a">KNOWLEDGE AI · DEMO</span><span class="art-chip b">Vector search</span></div>
 <div class="project-content"><div class="project-meta"><span>RAG Knowledge Assistant</span><span class="status">Portfolio build</span></div><h3>TechNova Knowledge-Base RAG Chatbot</h3><p>Retrieval-based chatbot using a prepared store knowledge base, Supabase vector search and a clear fallback when the answer is not available.</p><div class="tags"><span class="tag">n8n</span><span class="tag">Supabase</span><span class="tag">Embeddings</span><span class="tag">RAG</span></div><div class="project-foot"><span>Knowledge retrieval</span><span>Explore build ↗</span></div></div>
-</article>
-<article class="project-card reveal delay2" data-category="product" data-tilt>
+</a>
+<a href="projects/neural-commerce-ai/" aria-label="View NEURAL Commerce AI full case study" class="project-card reveal delay2" data-category="product" data-tilt>
 <div class="project-art"><span class="art-chip a">PRODUCT LAB</span><span class="art-glyph">N</span><span class="art-chip b">In development</span></div>
 <div class="project-content"><div class="project-meta"><span>AI Commerce Platform</span><span class="status building">In development</span></div><h3>NEURAL Commerce AI</h3><p>A product initiative exploring AI-powered commerce support across website chat and messaging channels, with order data, n8n workflows and human handoff.</p><div class="tags"><span class="tag">AI Agents</span><span class="tag">PostgreSQL</span><span class="tag">n8n</span><span class="tag">Multi-channel</span></div><div class="project-foot"><span>Product initiative</span><span>Under development ↗</span></div></div>
-</article>
+</a>
 </div>
 <p class="note reveal">Portfolio transparency: these entries describe personal engineering builds, demonstrations or an in-development product initiative. They are not presented as paid client engagements or verified commercial deployments.</p>
 </div></section>
@@ -283,13 +283,13 @@ button{font:inherit}
 </div></div></section>
 
 <section class="section" id="contact"><div class="wrap">
-<div class="contact-panel reveal"><div><div class="eyebrow">Have a process worth improving?</div><h2>Let's engineer<br>a smarter way forward.</h2><p>Tell us what your team is trying to improve. We'll explore a practical automation or software solution that fits your workflow.</p><p style="font-size:11px;color:#e6cfc5">Email: bdailydeal@gmail.com</p></div><a class="btn" href="mailto:bdailydeal@gmail.com?subject=Project%20Inquiry%20-%20RAJON%20NEURAL">Start a Conversation ↗</a></div>
+<div class="contact-panel reveal"><div><div class="eyebrow">Have a process worth improving?</div><h2>Let's engineer<br>a smarter way forward.</h2><p>Tell us what your team is trying to improve. We'll explore a practical automation or software solution that fits your workflow.</p><p style="font-size:11px;color:#e6cfc5">Email: <a href="mailto:rajonfrelancer@gmail.com" style="color:#fff;text-decoration:underline">rajonfrelancer@gmail.com</a></p></div><a class="btn" href="mailto:rajonfrelancer@gmail.com?subject=Project%20Inquiry%20-%20RAJON%20NEURAL">Start a Conversation ↗</a></div>
 </div></section>
 </main>
 <footer class="footer"><div class="wrap">
 <div class="footer-top"><a class="brand" href="#home"><span class="brandmark">R</span><span>RAJON NEURAL</span></a><div class="footer-cols">
 <div class="footer-col"><b>Explore</b><a href="#services">Services</a><a href="#work">Projects</a><a href="#about">About</a></div>
-<div class="footer-col"><b>Connect</b><a href="mailto:bdailydeal@gmail.com">Email</a><a href="https://mohammadrajon995-sudo.github.io/rajon-neural-ai-automation-portfolio/" target="_blank" rel="noopener">Portfolio</a></div>
+<div class="footer-col"><b>Connect</b><a href="mailto:rajonfrelancer@gmail.com">Email</a><a href="https://mohammadrajon995-sudo.github.io/rajon-neural-ai-automation-portfolio/" target="_blank" rel="noopener">Portfolio</a></div>
 <div class="footer-col"><b>Focus</b><a href="#services">AI Automation</a><a href="#services">AI Agents</a><a href="#services">Integrations</a></div>
 </div></div>
 <div class="footer-bottom"><span>© 2026 RAJON NEURAL. All rights reserved.</span><span>Intelligent systems. Practical impact.</span></div>
