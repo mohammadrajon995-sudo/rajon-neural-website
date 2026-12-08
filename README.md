@@ -1,1 +1,0 @@
-# rajon-neural-website
